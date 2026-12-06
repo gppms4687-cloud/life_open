@@ -1,0 +1,37 @@
+{
+  "publish_allowed": false,
+  "review_only": true,
+  "main_base": "879e18af7b5965e3cf603af1b085e6a552a5e39c",
+  "posts": [
+    {
+      "slot": "0900",
+      "topic_key": "우리아이자립펀드-8월이전출생아가입-2027",
+      "post_id": "224506514113",
+      "publish_at": "2026-12-06T09:00:00+09:00",
+      "chars": 2193,
+      "original_blob": "1473a512edfd7f8a9e9d2eb531621e123ced20c2",
+      "png_changed": false,
+      "publish_allowed": false
+    },
+    {
+      "slot": "1300",
+      "topic_key": "민생지킴대출-대상한도-2027",
+      "post_id": "224506513842",
+      "publish_at": "2026-12-06T13:00:00+09:00",
+      "chars": 2304,
+      "original_blob": "247510deaaf45427577c77a276a2bd9b3d0b6c88",
+      "png_changed": false,
+      "publish_allowed": false
+    },
+    {
+      "slot": "1700",
+      "topic_key": "햇살론특례보증-이자페이백-2027",
+      "post_id": "224506513522",
+      "publish_at": "2026-12-06T17:00:00+09:00",
+      "chars": 2298,
+      "original_blob": "28a3c3ee3338a49e9cf49e80429cf7c364d7d77d",
+      "png_changed": false,
+      "publish_allowed": false
+    }
+  ]
+}
