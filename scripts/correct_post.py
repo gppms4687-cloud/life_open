@@ -166,6 +166,38 @@ def clean_preview(raw):
     need('class="summary-box"' in text and '#bdfdfa' in text and '19px' in text, "preview format missing")
     return text.encode("utf-8")
 
+
+def editor_assist(p, d, images):
+    # Local-only HTML. No login, Naver DOM manipulation, or network requests.
+    # Every copy/open action is explicitly initiated by the operator.
+    e = lambda s: html.escape(str(s), quote=True)
+    def copy_block(label, value):
+        return ('<div class="copy"><b>'+e(label)+'</b><textarea readonly rows="4">'+
+                e(value)+'</textarea><button type="button" class="copy-btn">문구 복사</button></div>')
+    def picture(i):
+        im=images[i-1]
+        name=im["file"]
+        return '<figure><a href="'+e(name)+'" target="_blank" rel="noopener"><img src="'+e(name)+'" alt="'+e(im["heading"])+'"></a><figcaption>'+e(name)+' · 기존 이미지 위치에 직접 교체</figcaption></figure>'
+    fragments=[picture(1),copy_block("3줄 요약","\n".join(d["summary"])),copy_block("도입","\n\n".join(d["intro"]))]
+    for i,s in enumerate(d["sections"],2):
+        fragments += ["<h2>"+e(s["heading"])+"</h2>",picture(i),copy_block("본문 "+str(i-1),"\n\n".join(s["paragraphs"]))]
+    tab=d["table"]
+    fragments += [copy_block("비교표 (탭으로 구분)","\n".join("\t".join(row) for row in [tab["headers"]]+tab["rows"])),
+                  copy_block("FAQ","\n\n".join("Q. "+f["question"]+"\n→ "+f["answer"] for f in d["faq"])),
+                  copy_block("마무리","\n\n".join(d["closing"])),
+                  copy_block("공식 출처","\n\n".join(s["agency"]+" · "+s["title"]+"\n"+s["url"] for s in d["sources"]))]
+    style="body{max-width:860px;margin:32px auto;padding:0 18px;font:16px/1.65 system-ui,sans-serif;color:#183153}textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;font:inherit;color:#222}button{padding:8px 16px;cursor:pointer}img{width:100%;max-width:540px;height:auto}figure{margin:18px 0}figcaption{font-size:14px}section{border:1px solid #cbd5e1;padding:16px;margin:20px 0}.copy{margin:20px 0}a{color:#17478c}h2{margin-top:36px}"
+    js="""document.querySelectorAll('.copy-btn').forEach(button=>button.addEventListener('click',async()=>{const area=button.parentElement.querySelector('textarea');area.focus();area.select();let ok=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(area.value);ok=true;}}catch(e){}if(!ok){try{ok=document.execCommand('copy')}catch(e){}}button.textContent=ok?'복사 완료':'선택됨 · Ctrl+C로 복사';}));"""
+    checks=["기존 글 번호와 제목 일치 확인","공식 원문 최신성·조건 재확인","기존 글의 수정 메뉴 사용 (신규 작성·삭제·예약 금지)","본문·PNG 5장·표·출처 링크 대조","요약과 본문 19, 출처 포스트잇, PC/모바일 편집 확인","수정 저장 후 기존 URL의 공개 글 재검수"]
+    return ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기존 글 정정 보조</title><style>'+style+'</style><body>'
+            '<h1>기존 글 정정 보조</h1><p>'+e(p["title"])+'</p><p>글번호: '+e(p["post_id"])+'</p>'
+            '<section><p>네이버 로그인은 본인 브라우저에서만 진행하세요. 아래 링크는 기존 공개 글을 열 뿐이며 자동 저장하지 않습니다.</p>'
+            '<p><a target="_blank" rel="noopener noreferrer" href="'+e(p["url"])+'">기존 공개 글 열기 → 수정 메뉴 선택</a></p>'
+            '<p><a href="preview.html" target="_blank" rel="noopener">정정 미리보기</a> · <a href="본문.txt">본문 TXT</a> · <a href="receipt.template.json">수정 확인 기록 양식</a></p></section>'
+            +''.join(fragments)+'<h2>실제 수정 확인</h2><p>체크는 운영자 확인용이며 자동으로 공개 글을 검증하거나 GitHub 기록을 변경하지 않습니다.</p>'
+            +''.join('<p><label><input type="checkbox"> '+e(x)+'</label></p>' for x in checks)
+            +'<script>'+js+'</script></body></html>')
+
 def build(batch, output):
     need(BATCH.fullmatch(batch), "invalid batch")
     m=validate_manifest(load((MANIFESTS / (batch+".json")).read_bytes()))
@@ -190,6 +222,7 @@ def build(batch, output):
         (dest/"preview.html").write_bytes(clean_preview(read_blob(sha,prefix+"preview.html")))
         for card in imagecopy["images"]:
             render_card(dest/card["file"],card,sources)
+        (dest/"edit-assist.html").write_text(editor_assist(p,d,imagecopy["images"]),encoding="utf-8")
         hashes={f.name:digest(f.read_bytes()) for f in sorted(dest.iterdir())}
         receipt={"post_id":p["post_id"],"url":p["url"],"topic_key":p["topic_key"],"source_commit":sha,"files_sha256":hashes,"status":"awaiting_editor","checks":{"existing_post_url_unchanged":False,"official_sources_rechecked":False,"pc_and_mobile_reviewed":False,"published_body_and_images_verified":False}}
         (dest/"receipt.template.json").write_bytes(jsonbytes(receipt))
@@ -201,6 +234,8 @@ def build(batch, output):
         "실제 네이버 수정 전 공식 원문 최신성, 이미지 글자 잘림, 본문·이미지·PC/모바일 및 네이버 포스트잇을 확인해야 합니다. "
         "이 실행은 공개 페이지나 네이버 계정에 접속하지 않았으며 수정 완료가 아닙니다.\n\n"+
         "\n".join(f"- [{p['title']}]({p['url']}) — 폴더 {p['post_id']}" for p in report["posts"])+"\n",encoding="utf-8")
+    links="".join('<li><a href="'+p["post_id"]+'/edit-assist.html">'+html.escape(p["title"])+'</a> · '+p["post_id"]+'</li>' for p in report["posts"])
+    (output/"정정작업.html").write_text('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기존 글 정정 작업</title><body><h1>기존 글 정정 작업</h1><p>압축 해제 후 이 파일을 여세요. 각 글의 실제 수정·저장은 공식 편집기에서 직접 진행합니다.</p><ol>'+links+'</ol></body></html>',encoding="utf-8")
     return report
 
 def main():
