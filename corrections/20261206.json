@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "blog_id": "moneyfactnote",
+  "source_commit": "876fbdda462ce557bea2016ad578d7e442e9780d",
+  "mode": "existing-post-correction-only",
+  "posts": [
+    {
+      "slot": "20261206-0900",
+      "post_id": "224506514113",
+      "url": "https://blog.naver.com/moneyfactnote/224506514113",
+      "topic_key": "우리아이자립펀드-8월이전출생아가입-2027",
+      "title": "2026년 8월 이전에 태어난 아이도 우리아이 자립펀드 가입될까? 정부지원금 대상 기준 정리",
+      "category_hint": "정부지원금·복지",
+      "publish_at": "2026-12-06T09:00:00+09:00",
+      "draft_blob": "73e82f34d846e3992ba0a53b6cd7b1851ff21b48"
+    },
+    {
+      "slot": "20261206-1300",
+      "post_id": "224506513842",
+      "url": "https://blog.naver.com/moneyfactnote/224506513842",
+      "topic_key": "민생지킴대출-대상한도-2027",
+      "title": "소득 상관없이 신용 하위 50%면 100만원? 2027년 민생지킴대출 대상과 추가 100만원 조건",
+      "category_hint": "생활비 절약",
+      "publish_at": "2026-12-06T13:00:00+09:00",
+      "draft_blob": "6cfa7b1d7ca3640d66dc65f0ef58174cec7fab44"
+    },
+    {
+      "slot": "20261206-1700",
+      "post_id": "224506513522",
+      "url": "https://blog.naver.com/moneyfactnote/224506513522",
+      "topic_key": "햇살론특례보증-이자페이백-2027",
+      "title": "햇살론 특례보증 1년 연체 없이 갚으면 이자 절반 돌려받나요? 2027년 이자 페이백 조건",
+      "category_hint": "생활비 절약",
+      "publish_at": "2026-12-06T17:00:00+09:00",
+      "draft_blob": "d178c30f0c2417aa3aa89d0dccbc79fdd127d4bc"
+    }
+  ]
+}

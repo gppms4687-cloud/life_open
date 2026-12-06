@@ -1,0 +1,67 @@
+name: Existing Naver post correction (review only)
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "Registered correction batch (YYYYMMDD)"
+        required: true
+        default: "20261206"
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/correct-post.yml"
+      - "scripts/correct_post.py"
+      - "scripts/test_correct_post.py"
+      - "corrections/*.json"
+
+permissions:
+  contents: read
+concurrency:
+  group: existing-post-correction
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BATCH: ${{ inputs.batch || '20261206' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch immutable source revisions (public repository only)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess, os
+          from pathlib import Path
+          batch=os.environ["BATCH"]
+          if not re.fullmatch(r"20[0-9]{6}",batch):
+              raise SystemExit("invalid batch")
+          for name in {"20261206",batch}:
+              sha=json.loads((Path("corrections")/(name+".json")).read_text())["source_commit"]
+              if not re.fullmatch(r"[a-f0-9]{40}",sha):
+                  raise SystemExit("invalid commit")
+              subprocess.run(["git","fetch","--no-tags","--depth=1","https://github.com/gppms4687-cloud/life_open.git",sha],check=True)
+          PY
+      - name: Install free local renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pil fonts-nanum
+      - name: Run safety and real-batch tests
+        run: /usr/bin/python3 -m unittest discover -s scripts -p test_correct_post.py -v
+      - name: Prepare correction files
+        run: /usr/bin/python3 scripts/correct_post.py --batch "$BATCH" --output correction-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-post-corrections-${{ env.BATCH }}
+          path: correction-output/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Record review-only result
+        run: |
+          echo "### Existing post correction bundle ready (not applied)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Download the artifact; edit only the existing Naver post IDs using the supported editor. No Naver write or paid generation was attempted." >> "$GITHUB_STEP_SUMMARY"

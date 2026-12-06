@@ -1,0 +1,8 @@
+# Existing Naver post correction workflow
+
+- Run: Actions → Existing Naver post correction (review only) → Run workflow → batch 20261206.
+- Pushes changing the workflow or correction code also run a review-only check.
+- Source SHA pinned, exact known existing IDs/URLs/topic keys, no new publishing, no deletion, no credentials, no AI API calls. Uses the standard Ubuntu runner in this public repository and free local Pillow rendering.
+- Downloads corrected JSON, TXT, HTML, five PNGs, integrity report, and receipt template for each existing post. PNGs preserve dimensions, order, palette, footer placement, not pixel-identical original artwork. Check the artifact visually before replacing images.
+- **Not a Naver editor connector.** Naver discontinued its blog writing API on 2020-05-06: https://developers.naver.com/notice/article/7527. No supported authenticated update endpoint has been established. Do not use hidden APIs or login workarounds. Apply through the official editor in the existing post (not a new post), then verify the original URL, corrected text/PNG, links, PC/mobile views, and update the life_blog index with the actual result. Receipt template is not proof of editing.
+- To add another correction, register a reviewed immutable commit and exact existing post identities in a new corrections/YYYYMMDD.json. The existing post's identity must be established independently before registration. Do not merge correction drafts into the automatic publication queue. The workflow only checks source references and file structure; official claims and current conditions require a human/AI source recheck.
