@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "state": "ready_for_human",
+  "review_status": "pass",
+  "publish_authorized": false,
+  "draft_sha256": "33778e1a8b37c452fe1afbbc656cd350810d161234995f1aff4dd5538d4f807b",
+  "review_response_sha256": "8ac5a2cd14f5c8b505050842939ca70d305454c49287b5932d5ad867aea221ee",
+  "artifact_sha256": {
+    "preview.html": "5f83296ad7ac21321955a1e896cfc79cacc93c6fdc73957c30dbc5fdf22e87dd",
+    "본문.txt": "4ae6cc3386e4d8a5fe3e5140f8345b7915b7dbfbee50f07dba635e56b282c95a",
+    "태그.txt": "49969e716195b8c2c3cd4cd1399738abed3eb0e6ec8fd87fb4f944a69c8183d4",
+    "게시안내.txt": "c20351a1b6d02d12780eb0e06acf2c8b331f1cb2c0d293255701a6dbea0493e6",
+    "01.png": "eea1cc78e6945213d87c6249a263ef058819cc74267e2a0cfb729a11fc731475",
+    "02.png": "7d96a5a1ed085bc57b9ca84146332a4a6fd76209a6e5326375304f8eff3adad4",
+    "03.png": "117b6daadab3357473ba88ddb49e734e0734a1e5866a97dc658c1d38decd31dc",
+    "04.png": "7da324a5efd83f29cdbde668db7b43139332453fbda1e8d45e55c5d055dd08c1",
+    "05.png": "1c14ca51509d7d5a35cf11115c362cf26c2d4ebd1a564e85f46cb7e8714a640e"
+  },
+  "reason": "공식 원문 최신성 및 실제 네이버 편집기 최종 확인 필요; 자동 게시 금지"
+}
