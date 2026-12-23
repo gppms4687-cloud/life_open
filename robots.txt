@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gppms4687-cloud.github.io/sitemap.xml

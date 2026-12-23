@@ -1,0 +1,38 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+:root { --navy: #1f3a68; --soft: #eef2f8; --line: #d9dfe9; --ink: #23272f; --sub: #5d6675; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.8 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--navy); text-underline-offset: 3px; }
+header { background: var(--navy); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 60px; }
+header a { color: #fff; text-decoration: none; padding: 10px 0; }
+.brand { font-weight: 700; font-size: 20px; }
+main.wrap { padding-top: 40px; padding-bottom: 72px; min-height: 60vh; }
+h1 { font-size: 32px; line-height: 1.35; margin: 0 0 12px; text-wrap: balance; }
+.intro { margin-bottom: 32px; }
+.intro p, .date, .empty { color: var(--sub); }
+.date { margin: 0 0 28px; font-size: 15px; }
+article h2, .more h2 { color: var(--navy); font-size: 23px; line-height: 1.4; margin: 52px 0 14px; }
+article p { margin: 0 0 16px; }
+article img { display: block; width: 100%; max-width: 520px; height: auto; margin: 28px auto; border: 1px solid var(--line); border-radius: 12px; }
+blockquote { margin: 24px 0; padding: 20px 22px; background: var(--soft); border-radius: 12px; }
+blockquote p { margin: 0 0 8px; }
+blockquote p:last-child { margin: 0; }
+.table { overflow-x: auto; margin: 22px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.55; }
+th { background: var(--navy); color: #fff; text-align: left; }
+th, td { border: 1px solid var(--line); padding: 10px 12px; }
+article li { margin: 6px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 24px; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 32px 0 0; }
+.tags li { background: var(--soft); color: var(--navy); border-radius: 999px; padding: 3px 13px; font-size: 14px; margin: 0; }
+.posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.posts li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.posts a { text-decoration: none; }
+.posts strong { display: block; font-size: 20px; line-height: 1.45; }
+.posts a:hover strong { text-decoration: underline; }
+.posts span { display: block; color: var(--ink); font-size: 16px; line-height: 1.65; margin: 6px 0; }
+.posts time { color: var(--sub); font-size: 14px; }
+footer { background: var(--soft); color: var(--sub); font-size: 14px; padding: 26px 0; }
+@media (max-width: 600px) { body { font-size: 16px; } h1 { font-size: 26px; } table { font-size: 14px; } th, td { padding: 8px; } }
