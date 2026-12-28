@@ -22,7 +22,7 @@ blockquote p:last-child { margin: 0; }
 .table { overflow-x: auto; margin: 22px 0; }
 table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.55; }
 th { background: var(--navy); color: #fff; text-align: left; }
-th, td { border: 1px solid var(--line); padding: 10px 12px; }
+th, td { border: 1px solid var(--line); padding: 10px 12px; overflow-wrap: normal; }
 article li { margin: 6px 0; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 24px; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 32px 0 0; }
