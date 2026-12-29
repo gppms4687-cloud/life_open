@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "state": "ready_for_human",
+  "review_status": "pass",
+  "publish_authorized": false,
+  "draft_sha256": "744767b2b890fd078de8c89b0897e2d149cae66c3eb02cfb8580ce4ea523ec79",
+  "review_response_sha256": "7902b210be40e375a9e02b4fe71890533533c244005dd45514e09818c01db057",
+  "artifact_sha256": {
+    "preview.html": "719776f7b106f734b65f47089000898d393f4ce085eb82b3591d94907715a958",
+    "본문.txt": "da3b1a8c09e537fe035852b038c29a128b52cd76947b913376991076a31bf5f7",
+    "태그.txt": "78476866d9b4a41ca8444fc6b2f7404e7768566e78ade307436c1a5340a9c37a",
+    "게시안내.txt": "e89859cec33e1653a8a4180859f85beac393b0582e0842da282c6c167485372a",
+    "01.png": "83f42d32290014f62f8b8e9d633583597ca8347b19bf9ee7f0332050a81446ad",
+    "02.png": "34af3eafcde69d9746c11b6861d2130541482cd2d733d980ddda3505697a1d7f",
+    "03.png": "82333038a702c376157373c6c05d59fd3433bae97a52b45bc415a45c6ecad588",
+    "04.png": "cb1658c3a9ed7da8865f29455caddc6506ce0edea9df9691f477466b2c06e622",
+    "05.png": "f0a41d3e74735a7ebcf6fc17e70cd186878424eabbc9b03e004a44e5788565c3"
+  },
+  "reason": "공식 네이버 편집기의 실물·중복·공개 목록 확인 필요",
+  "base_status_sha256": "8503daf9e3275d867ec7dbf2e66199da7c72aa1f6d8bd26daf5ef7e2747c777b",
+  "bundle_sha256": "293e11e7df2c708774cae5d9a480612d1606215838b70ec9d41a5565ab6598f9",
+  "image_review_sha256": "67e5b9f360bf76cd1cd904a6b0ccf418a8bcfeca1d1f5a6b552c71d1ba3baab7"
+}
